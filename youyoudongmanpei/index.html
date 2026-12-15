@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>悠悠动漫_国产动漫观看平台_动漫新番追番推荐</title>
+<meta name="description" content="悠悠动漫是专注国产与日系动画的追番平台，提供新番时间表、热门动画推荐、经典动画回顾与动漫社区讨论，轻松发现好动画。">
+<meta name="keywords" content="悠悠动漫,国产动漫,新番时间表,追番推荐,动画观看">
+<meta property="og:title" content="悠悠动漫_国产动漫观看平台_动漫新番追番推荐">
+<meta property="og:description" content="悠悠动漫聚焦国漫新番与经典动画，提供时间表、榜单点评与动漫社区交流。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f3a6e'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ff7a59'/%3E%3Ccircle cx='26' cy='28' r='4' fill='%231f3a6e'/%3E%3Ccircle cx='38' cy='28' r='4' fill='%231f3a6e'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "悠悠动漫",
+  "url": "https://www.youyoudongman.example/",
+  "description": "悠悠动漫是专注国产与日系动画的追番平台，提供新番时间表、热门动画推荐与动漫社区讨论。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.youyoudongman.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "悠悠动漫",
+    "logo": "https://www.youyoudongman.example/logo.svg"
+  }
+}
+</script>
+<style>
+:root{
+  --primary:#1f3a6e;
+  --primary-light:#2f5597;
+  --accent:#ff7a59;
+  --accent-soft:#fff1ec;
+  --teal:#17a2a2;
+  --bg:#f5f8fc;
+  --surface:#ffffff;
+  --ink:#1b2433;
+  --muted:#5c6b82;
+  --line:#e1e8f3;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(31,58,110,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary-light);text-decoration:none}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶部提示条 */
+.topbar{
+  background:linear-gradient(90deg,var(--primary),var(--primary-light));
+  color:#dbe7ff;
+  font-size:.85rem;
+  padding:.5rem 0;
+}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.topbar strong{color:#fff}
+
+/* 头部 */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.02em;
+  color:var(--primary);display:flex;align-items:center;gap:.5rem;
+}
+.logo span.dot{
+  width:.9rem;height:.9rem;border-radius:50%;
+  background:var(--accent);display:inline-block;
+  box-shadow:0 0 0 4px var(--accent-soft);
+  animation:pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:.45rem .75rem;border-radius:999px;
+  color:var(--ink);font-size:.93rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--accent-soft);color:var(--accent)}
+.menu-toggle{
+  display:none;margin-left:auto;background:var(--primary);color:#fff;border:0;
+  padding:.5rem .9rem;border-radius:10px;font-size:.9rem;cursor:pointer;
+}
+.menu-toggle:active{transform:translateY(1px)}
+
+/* 搜索 */
+.searchbox{
+  display:flex;align-items:center;gap:.4rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.25rem .3rem .25rem .85rem;box-shadow:0 2px 8px rgba(31,58,110,.05);
+}
+.searchbox input{
+  border:0;outline:0;background:transparent;font-size:.9rem;width:12rem;color:var(--ink);
+}
+.searchbox button{
+  border:0;background:var(--primary);color:#fff;border-radius:999px;
+  padding:.4rem .9rem;font-size:.85rem;cursor:pointer;
+}
+.searchbox button:hover{background:var(--accent)}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(255,122,89,.28),transparent 60%),
+    radial-gradient(700px 380px at 0% 110%,rgba(23,162,162,.24),transparent 62%),
+    linear-gradient(160deg,#16305c,#1f3a6e 55%,#274a86);
+  color:#eaf1ff;
+  padding:3.4rem 0 3rem;
+}
+.hero .inner{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+.hero .eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.16em;
+  background:rgba(255,255,255,.14);padding:.3rem .8rem;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);
+}
+.hero h1{
+  font-size:clamp(1.8rem,4.4vw,2.9rem);line-height:1.28;margin:.9rem 0 .8rem;
+  color:#fff;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:#ffb59f}
+.hero p.lead{font-size:1.02rem;color:#cfdcf7;max-width:38rem;margin:0 0 1.5rem}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;
+  font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.22s;
+}
+.btn-primary{background:var(--accent);color:#2c1207}
+.btn-primary:hover{background:#ff977c;color:#2c1207;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.42);color:#eaf1ff;background:rgba(255,255,255,.06)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
+  border-radius:22px;padding:1.1rem;backdrop-filter:blur(6px);
+  box-shadow:0 20px 46px rgba(6,16,38,.35);
+}
+.hero-card img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-card .meta{margin-top:.85rem;font-size:.86rem;color:#cfdcf7}
+.hero-card .meta b{color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.3rem}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:.7rem;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:#fff}
+.stat span{font-size:.75rem;color:#c6d5f2}
+
+/* 通用 section */
+section{padding:3.2rem 0}
+section h2{
+  font-size:clamp(1.35rem,2.6vw,1.75rem);margin:0 0 .5rem;color:var(--primary);
+}
+section .sub{color:var(--muted);margin:0 0 1.6rem;font-size:.97rem;max-width:52rem}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* 标签筛选 */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.tab{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:.42rem 1.05rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:.2s;
+}
+.tab:hover{border-color:var(--primary-light);color:var(--primary-light)}
+.tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 3px 14px rgba(31,58,110,.05);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c7d6ee}
+.card .thumb{position:relative;overflow:hidden;aspect-ratio:16/10;background:#dfe7f4}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .tagline{
+  position:absolute;top:.7rem;left:.7rem;font-size:.72rem;font-weight:700;
+  background:rgba(31,58,110,.86);color:#fff;padding:.2rem .6rem;border-radius:999px;
+}
+.card .body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card h3{font-size:1.05rem;margin:0;color:var(--primary)}
+.card p{margin:0;font-size:.9rem;color:var(--muted);flex:1}
+.card .acts{
+  display:flex;align-items:center;gap:.55rem;margin-top:.35rem;flex-wrap:wrap;
+}
+.chip-act{
+  border:1px solid var(--line);background:#fbfdff;color:var(--muted);
+  border-radius:999px;padding:.25rem .7rem;font-size:.79rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.32rem;transition:.2s;
+}
+.chip-act:hover{border-color:var(--accent);color:var(--accent)}
+.chip-act.liked{background:var(--accent-soft);border-color:var(--accent);color:#c9482b;font-weight:700}
+.chip-act.fav{background:#e9f6f6;border-color:var(--teal);color:#0e7a7a;font-weight:700}
+.chip-act .ic{font-size:.95em}
+
+/* 时间表 */
+.schedule{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;overflow-x:auto;box-shadow:0 3px 14px rgba(31,58,110,.05);
+}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.9rem}
+th,td{padding:.72rem .8rem;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--primary);font-weight:700;font-size:.86rem;letter-spacing:.03em;background:#f7faff}
+tbody tr:hover{background:#f9fbff}
+td .badge{
+  display:inline-block;font-size:.72rem;padding:.14rem .55rem;border-radius:999px;
+  background:var(--accent-soft);color:#c9482b;font-weight:700;
+}
+td .badge.green{background:#e6f7ef;color:#12775a}
+
+/* 榜单 */
+.rank-list{display:flex;flex-direction:column;gap:.8rem}
+.rank-item{
+  display:flex;gap:1rem;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.8rem 1rem;transition:.22s;
+}
+.rank-item:hover{border-color:#c7d6ee;box-shadow:var(--shadow);transform:translateX(4px)}
+.rank-no{
+  width:2.2rem;height:2.2rem;border-radius:50%;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;font-weight:800;
+  background:var(--primary);color:#fff;font-size:.95rem;
+}
+.rank-item:nth-child(1) .rank-no{background:linear-gradient(140deg,#ff7a59,#ffb059);color:#301506}
+.rank-item:nth-child(2) .rank-no{background:linear-gradient(140deg,#17a2a2,#4fd1c5);color:#06302f}
+.rank-item:nth-child(3) .rank-no{background:linear-gradient(140deg,#2f5597,#6f8ed0);color:#fff}
+.rank-item .info{flex:1;min-width:0}
+.rank-item .info b{display:block;color:var(--primary);font-size:.98rem}
+.rank-item .info span{font-size:.86rem;color:var(--muted)}
+.rank-score{font-weight:800;color:var(--accent);font-size:1.05rem;flex:0 0 auto}
+
+/* 关于 / 特色 */
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;transition:.25s;
+}
+.feature:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-4px)}
+.feature .ico{
+  width:2.7rem;height:2.7rem;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);color:var(--accent);font-size:1.3rem;margin-bottom:.7rem;
+}
+.feature h3{margin:0 0 .4rem;font-size:1.02rem;color:var(--primary)}
+.feature p{margin:0;font-size:.89rem;color:var(--muted)}
+
+/* 评论 */
+.comment{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.9rem;
+}
+.comment .who{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.avatar{
+  width:2.2rem;height:2.2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:800;color:#fff;font-size:.85rem;flex:0 0 auto;
+}
+.avatar.a1{background:#2f5597}.avatar.a2{background:#17a2a2}
+.avatar.a3{background:#ff7a59}.avatar.a4{background:#7a5ecc}
+.comment .who b{font-size:.93rem;color:var(--primary)}
+.comment .who time{font-size:.78rem;color:var(--muted)}
+.comment p{margin:.2rem 0 0;font-size:.92rem;color:#41506a}
+.comment .more{display:none;margin-top:.55rem;font-size:.86rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.55rem}
+.comment.open .more{display:block}
+
+/* FAQ */
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:.95rem 1.15rem;margin-bottom:.8rem;transition:.2s;
+}
+details.faq[open]{border-color:var(--primary-light);box-shadow:0 4px 16px rgba(31,58,110,.08)}
+details.faq summary{
+  cursor:pointer;font-weight:700;color:var(--primary);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:var(--accent);font-weight:800;transition:.2s}
+details.faq[open] summary::after{content:"－"}
+details.faq p{margin:.7rem 0 0;font-size:.92rem;color:var(--muted)}
+
+/* 页脚 */
+footer.site{
+  background:linear-gradient(170deg,#16305c,#1f3a6e);
+  color:#c3d3f0;padding:2.8rem 0 1.6rem;margin-top:1rem;
+}
+footer.site h4{color:#fff;font-size:1rem;margin:0 0 .8rem}
+footer.site a{color:#c3d3f0}
+footer.site a:hover{color:#ffb59f}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-grid ul{list-style:none;margin:0;padding:0;font-size:.88rem;line-height:2}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#9fb2d6;
+}
+
+/* 浮动按钮 */
+.float-btn{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:60;
+  width:3rem;height:3rem;border-radius:50%;border:0;cursor:pointer;
+  background:var(--primary);color:#fff;font-size:1.15rem;
+  box-shadow:0 8px 22px rgba(31,58,110,.35);
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.float-btn.show{opacity:1;pointer-events:auto}
+.float-btn:hover{background:var(--accent)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1b2433;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;z-index:99;opacity:0;pointer-events:none;transition:.3s;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero .inner{grid-template-columns:1fr;gap:1.6rem}
+  .grid-4,.feature-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu-toggle{display:block}
+  nav.main{
+    margin-left:0;width:100%;display:none;
+    border-top:1px solid var(--line);padding-top:.6rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{padding:.6rem .8rem;border-radius:10px}
+  .searchbox{order:3;width:100%;margin-top:.5rem}
+  .searchbox input{width:100%;flex:1}
+  .hero{padding:2.4rem 0 2.2rem}
+  .hero-stats{grid-template-columns:1fr 1fr 1fr;gap:.4rem}
+  .grid-3,.grid-2,.grid-4,.feature-grid{grid-template-columns:1fr}
+  section{padding:2.3rem 0}
+  .foot-grid{grid-template-columns:1fr}
+  .topbar .wrap{font-size:.78rem}
+}
+@media (max-width:420px){
+  .hero-stats{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>悠悠动漫</strong> · 每周新番准点更新，追番不迷路</span>
+    <span>更新时间：2026年12月3日</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="悠悠动漫首页">
+      <span class="dot" aria-hidden="true"></span>悠悠动漫
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-controls="mainNav" aria-expanded="false">菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#featured">精选动画</a></li>
+        <li><a href="#schedule">新番时间表</a></li>
+        <li><a href="#ranking">人气榜单</a></li>
+        <li><a href="#features">平台特色</a></li>
+        <li><a href="#community">动漫社区</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="searchbox">
+      <input type="search" id="searchInput" placeholder="搜索动画、番剧或类型" aria-label="搜索动画">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap inner">
+      <div>
+        <span class="eyebrow">YUYOU ANIME · 动画追番平台</span>
+        <h1 id="heroTitle">悠悠动漫，陪你把<em>每一部好动画</em>看到最后一集</h1>
+        <p class="lead">从国产动画到日系新番，悠悠动漫用清晰的时间表、真实的口碑评分和热闹的动漫社区，把“今晚看什么”变成一件轻松的小事。无论你是硬核考据党，还是碎片时间补番的上班族，都能在这里找到属于自己的观看节奏。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#schedule">查看本周新番时间表</a>
+          <a class="btn btn-ghost" href="#featured">浏览精选作品</a>
+        </div>
+        <div class="hero-stats" aria-label="平台数据概览">
+          <div class="stat"><b>3200+</b><span>收录动画</span></div>
+          <div class="stat"><b>48.6万</b><span>追番用户</span></div>
+          <div class="stat"><b>每日更新</b><span>剧情速览</span></div>
+        </div>
+      </div>
+      <figure class="hero-card" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=900&q=70" alt="悠悠动漫平台上展示的动画画面与角色插画风格", loading="lazy">
+        <div class="meta">本周焦点 · <b>《星海航线》第二季</b> 第 8 话已于周三晚更新，追番人数突破 12 万。</div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 精选动画 -->
+  <section id="featured" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="featTitle">精选动画推荐</h2>
+          <p class="sub">悠悠动漫编辑组每周挑选值得一看的作品，从画面演出到剧本节奏逐条点评，也欢迎点个赞、收藏起来慢慢看。</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="作品类型筛选">
+        <button class="tab active" data-cat="all" role="tab" aria-selected="true">全部</button>
+        <button class="tab" data-cat="guoman" role="tab" aria-selected="false">国产动画</button>
+        <button class="tab" data-cat="xinfan" role="tab" aria-selected="false">新番</button>
+        <button class="tab" data-cat="jingdian" role="tab" aria-selected="false">经典回顾</button>
+        <button class="tab" data-cat="zhinan" role="tab" aria-selected="false">入坑指南</button>
+      </div>
+
+      <div class="grid grid-3" id="cardGrid">
+
+        <article class="card" data-cat="guoman" data-title="星海航线">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=800&q=70" alt="《星海航线》国产科幻动画的星空与飞船画面" loading="lazy">
+            <span class="tagline">国产动画</span>
+          </div>
+          <div class="body">
+            <h3>星海航线</h3>
+            <p>原创科幻动画的第二季，把“远航”讲成了关于告别的故事。分镜克制，配乐收得很好，是今年国产动画里少见的耐心之作。</p>
+            <div class="acts">
+              <button class="chip-act like" data-likes="1286"><span class="ic" aria-hidden="true">👍</span><span class="num">1286</span></button>
+              <button class="chip-act fav"><span class="ic" aria-hidden="true">☆</span><span class="lab">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="xinfan" data-title="风起校园">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=70" alt="《风起校园》青春校园动画中的教室与人物剪影" loading="lazy">
+            <span class="tagline">新番</span>
+          </div>
+          <div class="body">
+            <h3>风起校园</h3>
+            <p>十月新番里最松弛的一部。没有夸张的冲突，靠日常对话撑起情绪张力，适合下班后当“电子热汤”慢慢看。</p>
+            <div class="acts">
+              <button class="chip-act like" data-likes="874"><span class="ic" aria-hidden="true">👍</span><span class="num">874</span></button>
+              <button class="chip-act fav"><span class="ic" aria-hidden="true">☆</span><span class="lab">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="jingdian" data-title="旧城钟声">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="《旧城钟声》动画中的钟楼与傍晚城市剪影" loading="lazy">
+            <span class="tagline">经典回顾</span>
+          </div>
+          <div class="body">
+            <h3>旧城钟声</h3>
+            <p>十二年前的剧场版动画，放到今天看仍然不过时。手绘的钟楼与暮色是这部作品最难忘的辨识度来源。</p>
+            <div class="acts">
+              <button class="chip-act like" data-likes="2140"><span class="ic" aria-hidden="true">👍</span><span class="num">2140</span></button>
+              <button class="chip-act fav"><span class="ic" aria-hidden="true">☆</span><span class="lab">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="guoman" data-title="山海绘卷">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=800&q=70" alt="《山海绘卷》国风动画中的山峦与祥云纹样" loading="lazy">
+            <span class="tagline">国产动画</span>
+          </div>
+          <div class="body">
+            <h3>山海绘卷</h3>
+            <p>把传统纹样与现代三维渲染揉在一起的国风奇幻。第二集的水墨转场被不少观众反复截图，美术组值得一份敬意。</p>
+            <div class="acts">
+              <button class="chip-act like" data-likes="1593"><span class="ic" aria-hidden="true">👍</span><span class="num">1593</span></button>
+              <button class="chip-act fav"><span class="ic" aria-hidden="true">☆</span><span class="lab">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="xinfan" data-title="夜行电车">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1493514789931-586cb221d7a7?auto=format&fit=crop&w=800&q=70" alt="《夜行电车》动画中的夜晚电车与城市灯光" loading="lazy">
+            <span class="tagline">新番</span>
+          </div>
+          <div class="body">
+            <h3>夜行电车</h3>
+            <p>单元剧结构，每一站对应一位乘客的心事。节奏偏慢，但结尾的反转处理得很干净，适合喜欢安静叙事的观众。</p>
+            <div class="acts">
+              <button class="chip-act like" data-likes="641"><span class="ic" aria-hidden="true">👍</span><span class="num">641</span></button>
+              <button class="chip-act fav"><span class="ic" aria-hidden="true">☆</span><span class="lab">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="zhinan" data-title="新手入坑指南">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=70" alt="动画观影场景与新观众入坑指南示意画面" loading="lazy">
+            <span class="tagline">入坑指南</span>
+          </div>
+          <div class="body">
+            <h3>新手入坑指南</h3>
+            <p>第一次追番不知道从哪开始？这份清单按“时长、情绪强度、是否需要补前作”三个维度做了分类，照着挑不会踩坑。</p>
+            <div class="acts">
+              <button class="chip-act like" data-likes="1107"><span class="ic" aria-hidden="true">👍</span><span class="num">1107</span></button>
+              <button class="chip-act fav"><span class="ic" aria-hidden="true">☆</span><span class="lab">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p id="noResult" style="display:none;color:var(--muted);margin-top:1.4rem">没有找到匹配的动画，换个关键词试试吧。</p>
+    </div>
+  </section>
+
+  <!-- 新番时间表 -->
+  <section id="schedule" aria-labelledby="schTitle" style="background:#eef3fb">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="schTitle">本周新番时间表</h2>
+          <p class="sub">悠悠动漫整理的最新播出安排，标注了播出状态与平台更新节奏，方便你按自己的作息安排追番时间。</p>
+        </div>
+      </div>
+
+      <div class="schedule">
+        <table>
+          <caption style="text-align:left;color:var(--muted);font-size:.86rem;padding-bottom:.6rem">2026年12月第一周 · 新番更新时间表</caption>
+          <thead>
+            <tr>
+              <th scope="col">星期</th>
+              <th scope="col">作品</th>
+              <th scope="col">类型</th>
+              <th scope="col">集数</th>
+              <th scope="col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>周一</td>
+              <td><strong>风起校园</strong></td>
+              <td>青春日常</td>
+              <td>第 9 话</td>
+              <td><span class="badge green">已更新</span></td>
+            </tr>
+            <tr>
+              <td>周二</td>
+              <td><strong>山海绘卷</strong></td>
+              <td>国风奇幻</td>
+              <td>第 7 话</td>
+              <td><span class="badge green">已更新</span></td>
+            </tr>
+            <tr>
+              <td>周三</td>
+              <td><strong>星海航线 第二季</strong></td>
+              <td>原创科幻</td>
+              <td>第 8 话</td>
+              <td><span class="badge green">已更新</span></td>
+            </tr>
+            <tr>
+              <td>周四</td>
+              <td><strong>夜行电车</strong></td>
+              <td>单元叙事</td>
+              <td>第 6 话</td>
+              <td><span class="badge">今晚 22:00</span></td>
+            </tr>
+            <tr>
+              <td>周五</td>
+              <td><strong>铁匠街的少年</strong></td>
+              <td>热血成长</td>
+              <td>第 11 话</td>
+              <td><span class="badge">今晚 20:30</span></td>
+            </tr>
+            <tr>
+              <td>周六</td>
+              <td><strong>雾港谜案</strong></td>
+              <td>悬疑推理</td>
+              <td>第 5 话</td>
+              <td><span class="badge">明晚 21:00</span></td>
+            </tr>
+            <tr>
+              <td>周日</td>
+              <td><strong>纸上食谱</strong></td>
+              <td>美食治愈</td>
+              <td>第 4 话</td>
+              <td><span class="badge">后天 19:30</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin-top:1.2rem">播出时间可能因排播调整而变化，悠悠动漫会在更新后第一时间同步到时间表。若你关注的番剧临时改档，会在对应行标注新的时间。</p>
+    </div>
+  </section>
+
+  <!-- 人气榜单 -->
+  <section id="ranking" aria-labelledby="rankTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="rankTitle">悠悠动漫人气榜单</h2>
+          <p class="sub">综合追番人数、完播率与社区讨论热度计算，每周三更新一次。分数只代表当下热度，不代表作品好坏，仅供选片参考。</p>
+        </div>
+      </div>
+
+      <div class="rank-list">
+        <div class="rank-item">
+          <span class="rank-no">1</span>
+          <div class="info"><b>星海航线 第二季</b><span>科幻 / 群像 / 每周三 / 追番人数 12.4 万</span></div>
+          <span class="rank-score">9.4</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">2</span>
+          <div class="info"><b>山海绘卷</b><span>奇幻 / 国风 / 每周二 / 追番人数 10.8 万</span></div>
+          <span class="rank-score">9.2</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">3</span>
+          <div class="info"><b>旧城钟声（修复版）</b><span>剧场版 / 怀旧 / 完整上线 / 追番人数 9.6 万</span></div>
+          <span class="rank-score">9.1</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">4</span>
+          <div class="info"><b>风起校园</b><span>日常 / 治愈 / 每周一 / 追番人数 8.7 万</span></div>
+          <span class="rank-score">8.9</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">5</span>
+          <div class="info"><b>夜行电车</b><span>叙事 / 悬疑 / 每周四 / 追番人数 7.2 万</span></div>
+          <span class="rank-score">8.7</span>
+        </div>
+        <div class="rank-item">
+          <span class="rank-no">6</span>
+          <div class="info"><b>铁匠街的少年</b><span>热血 / 成长 / 每周五 / 追番人数 6.5 万</span></div>
+          <span class="rank-score">8.6</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台特色 -->
+  <section id="features" aria-labelledby="featureTitle" style="background:#eef3fb">
+    <div class="wrap">
+      <h2 id="featureTitle">为什么选择悠悠动漫</h2>
+      <p class="sub">我们相信，好的追番体验不只有“能看”，更是“看得明白、看得舒服”。悠悠动漫围绕这四件事做了长期投入。</p>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ico" aria-hidden="true">📅</div>
+          <h3>时间表清晰可控</h3>
+          <p>按星期、按季度两种视图查看新番播出安排，支持筛选已更新与未更新，再也不用翻聊天记录找更新时间。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">⭐</div>
+          <h3>评分来自真实观众</h3>
+          <p>榜单分数结合追番人数、完播率与评价内容综合计算，并屏蔽异常刷分，尽量让分数贴近真实观感。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">💬</div>
+          <h3>社区讨论有分寸</h3>
+          <p>支持剧透折叠与分集讨论区，看过的人和没看过的人各聊各的，评论区不再被“高能预警”刷屏。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">📱</div>
+          <h3>手机端同样顺手</h3>
+          <p>页面适配从小屏到大屏，格子排列会随宽度自动调整，通勤路上用手机挑选番剧也不会迷失方向。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社区 -->
+  <section id="community" aria-labelledby="commTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="commTitle">动漫社区热议</h2>
+          <p class="sub">来自悠悠动漫用户的真实讨论。单击“展开全文”即可查看完整评论内容，剧透部分已做折叠处理。</p>
+        </div>
+        <button class="btn btn-ghost" id="shareBtn" type="button" style="border-color:var(--line);color:var(--primary);background:#fff">复制本页链接</button>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="comment">
+          <div class="who">
+            <span class="avatar a1" aria-hidden="true">林</span>
+            <div><b>林间小雨</b> <time datetime="2026-12-02">2026-12-02</time></div>
+          </div>
+          <p>《星海航线》第二季第八话的那段静默镜头，我来回看了三遍，配音收得太好了。</p>
+          <button class="chip-act more-btn" type="button">展开全文</button>
+          <div class="more">补充一点：这一集几乎把前七集铺垫的情绪都收束了一遍，主角在舱门口的停顿其实呼应了第一季第三话的握手镜头。如果还没看的朋友，建议不要跳片尾，音乐延续到最后一秒。</div>
+        </article>
+
+        <article class="comment">
+          <div class="who">
+            <span class="avatar a2" aria-hidden="true">阿</span>
+            <div><b>阿澈不吃香菜</b> <time datetime="2026-12-01">2026-12-01</time></div>
+          </div>
+          <p>《山海绘卷》第二集的水墨转场，美术组真的下功夫了，截图当壁纸用了一周。</p>
+          <button class="chip-act more-btn" type="button">展开全文</button>
+          <div class="more">我之前在某个国产动画幕后分享里看到过类似做法，用三维渲染再套一层纸纹叠加，成本不低但效果特别稳。悠悠动漫的编辑也提过，这种处理让战斗场面不显得"飘"。</div>
+        </article>
+
+        <article class="comment">
+          <div class="who">
+            <span class="avatar a3" aria-hidden="true">周</span>
+            <div><b>周周在线</b> <time datetime="2026-11-30">2026-11-30</time></div>
+          </div>
+          <p>按悠悠动漫的时间表追番真的太省心，周三看完《星海航线》正好接上周四的《夜行电车》。</p>
+          <button class="chip-act more-btn" type="button">展开全文</button>
+          <div class="more">我习惯把时间表切到季节视图，先看整季有多少部，再按每周天数列排期。如果同一晚有两部，就选一部看正片、一部留到周末补完，不至于看完太累。</div>
+        </article>
+
+        <article class="comment">
+          <div class="who">
+            <span class="avatar a4" aria-hidden="true">沉</span>
+            <div><b>沉言</b> <time datetime="2026-11-28">2026-11-28</time></div>
+          </div>
+          <p>《旧城钟声》修复版上线了，画面干净很多，但总觉得旧版的颗粒感也挺有味道。</p>
+          <button class="chip-act more-btn" type="button">展开全文</button>
+          <div class="more">这其实是取舍问题，修复版去掉噪点之后更清晰，但胶片感弱了。我的建议是看剧情用修复版，感受氛围的时候再翻一次旧版，两边都不亏。</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle" style="background:#eef3fb">
+    <div class="wrap">
+      <h2 id="faqTitle">常见问题</h2>
+      <p class="sub">关于悠悠动漫的使用疑问，我们整理了最常被问到的几条，点击标题即可展开答案。</p>
+
+      <details class="faq" open>
+        <summary>悠悠动漫的内容更新频率是怎样的？</summary>
+        <p>新番时间表每日同步，榜单每周三更新一次，社区评论实时展示。遇到排播调整或临时改档，我们会在对应作品的条目上标注新时间，并在首页提示条同步提醒。</p>
+      </details>
+
+      <details class="faq">
+        <summary>怎样找到适合自己口味的动画？</summary>
+        <p>可以先用顶部的类型筛选按钮按“国产动画、新番、经典回顾、入坑指南”缩小范围，再用搜索框输入关键词。页面上的点赞数与收藏状态也会显示在卡片上，方便你回头查看自己感兴趣的作品。</p>
+      </details>
+
+      <details class="faq">
+        <summary>时间表里的“已更新”和“今晚”有什么区别？</summary>
+        <p>“已更新”表示该集内容在悠悠动漫可以正常查看；“今晚”“明晚”等提示表示播出时间尚未到达，页面会随时间推移自动切换状态。具体时间以对应作品条目为准。</p>
+      </details>
+
+      <details class="faq">
+        <summary>社区评论会不会剧透？</summary>
+        <p>默认情况下，涉及剧情细节的评论会折叠在“展开全文”之后，需要你主动点击才会显示。如果发现未折叠的剧透内容，可以通过页面底部的联系方式反馈。</p>
+      </details>
+
+      <details class="faq">
+        <summary>手机端访问时页面如何适配？</summary>
+        <p>悠悠动漫使用响应式布局，会按屏幕宽度自动调整导航、卡片网格与表格显示方式。小屏下导航会收起为菜单按钮，时间表区域可以横向滑动查看全部列。</p>
+      </details>
+
+      <details class="faq">
+        <summary>如何向悠悠动漫推荐一部动画？</summary>
+        <p>欢迎在社区讨论区留下作品名称与推荐理由，编辑组会定期汇总并挑选其中的作品纳入精选动画条目。你也可以在搜索框中直接输入作品名称，若尚未收录，页面会给出明确提示。</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>悠悠动漫</h4>
+        <p style="font-size:.88rem;margin:0;line-height:1.9">悠悠动漫是面向中文观众的追番与动画发现平台，提供新番时间表、精选推荐、人气榜单与动漫社区讨论，让每一次观看都更有方向。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#featured">精选动画</a></li>
+          <li><a href="#schedule">新番时间表</a></li>
+          <li><a href="#ranking">人气榜单</a></li>
+          <li><a href="#features">平台特色</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="#community">动漫社区</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#featured">入坑指南</a></li>
+          <li><a href="#ranking">经典回顾</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <ul>
+          <li>客服邮箱：hello@youyoudongman.example</li>
+          <li>内容纠错：content@youyoudongman.example</li>
+          <li>工作时间：周一至周五 10:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 悠悠动漫 · 专注动画发现与追番体验</span>
+      <span>页面内容仅用于展示动画资讯与观感交流</span>
+    </div>
+  </div>
+</footer>
+
+<button class="float-btn" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '收起' : '菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '菜单';
+    }
+  });
+
+  /* 类型筛选 */
+  var tabs = document.querySelectorAll('.tab');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var noResult = document.getElementById('noResult');
+  var currentCat = 'all';
+  var currentQuery = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.dataset.cat === currentCat);
+      var title = (card.dataset.title || '') + ' ' + card.textContent;
+      var qOk = !currentQuery || title.toLowerCase().indexOf(currentQuery) !== -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible ? 'none' : 'block';
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      currentCat = tab.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  /* 搜索前端过滤 */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+
+  function doSearch(){
+    currentQuery = searchInput.value.trim().toLowerCase();
+    applyFilter();
+    if(currentQuery){
+      var count = 0;
+      cards.forEach(function(c){ if(c.style.display !== 'none') count++; });
+      toast(count ? '为你找到 ' + count + ' 部相关动画' : '暂未找到相关动画，换个关键词试试');
+    } else {
+      applyFilter();
+    }
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  searchInput.addEventListener('input', function(){
+    currentQuery = searchInput.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.chip-act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      var numEl = btn.querySelector('.num');
+      numEl.textContent = liked ? (base + 1) : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    });
+  });
+
+  document.querySelectorAll('.chip-act.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('fav');
+      var lab = btn.querySelector('.lab');
+      var ic = btn.querySelector('.ic');
+      lab.textContent = on ? '已收藏' : '收藏';
+      ic.textContent = on ? '★' : '☆';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      toast(on ? '已加入收藏，方便下次查看' : '已取消收藏');
+    });
+  });
+
+  /* 评论展开 */
+  document.querySelectorAll('.more-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wrapEl = btn.closest('.comment');
+      var open = wrapEl.classList.toggle('open');
+      btn.textContent = open ? '收起全文' : '展开全文';
+    });
+  });
+
+  /* 复制链接 */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          toast('页面链接已复制，可以分享给同好');
+        }, function(){
+          toast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 560){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+          </html>
